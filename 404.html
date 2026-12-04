@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | LiLab</title>
+  <script>
+    // GitHub Pages serves this file for direct requests to old Vue routes.
+    const legacyRoute = /^\/(?:Home|People|Teacher|Publications|Research|News|Links|Activities|JoinUs|team)\/?$/i;
+    const { pathname, search, hash } = window.location;
+    if (legacyRoute.test(pathname)) {
+      window.location.replace(`/#${pathname.replace(/\/$/, "")}${search}${hash}`);
+    }
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Page not found</h1>
+    <p><a href="/">Return to the Xiangyu Li Lab homepage</a></p>
+  </main>
+</body>
+</html>
