@@ -1,30 +1,29 @@
 import { createRoot } from "react-dom/client";
-import ConcaveCarousel from "./concave-carousel";
+import CircularGallery from "./CircularGallery";
 
 /**
- * 只管理 Vue 提供的轮播容器，图片列表和放大弹窗仍由原 Activities 页面管理。
- * host 是独立挂载节点，photos 是既有照片路径，onSelect 接收被选中的图片路径。
- * 返回暂停和卸载方法；路由离开时必须卸载以释放 WebGL 和事件监听。
+ * 在 Vue 提供的独立容器内展示既有照片，放大与关闭由 CircularGallery 管理。
+ * onUnavailable 在 WebGL 不可用时恢复 Vue 照片墙；离开路由时卸载并释放资源。
  */
-export function mount(host: HTMLElement, photos: string[], onSelect: (photo: string) => void) {
+export function mount(host: HTMLElement, photos: string[], onUnavailable: () => void) {
   const root = createRoot(host);
-  const items = photos.map((src, index) => ({ src, alt: `Lab activity photo ${index + 1}` }));
-  const backgroundColor = getComputedStyle(host).getPropertyValue("--xylab-blue-soft").trim() || "#eef1f7";
-  const render = (paused: boolean) => root.render(
-    <ConcaveCarousel
+  const items = photos.map((image, index) => ({ image, alt: `Lab activity photo ${index + 1}` }));
+  const textColor = getComputedStyle(host).getPropertyValue("--xylab-blue-dark").trim() || "#315d75";
+  root.render(
+    <CircularGallery
       items={items}
-      backgroundColor={backgroundColor}
-      aspect={1.5}
-      autoplay="step"
-      interval={5}
-      captions={false}
-      wheel={false}
+      bend={3}
+      textColor={textColor}
+      borderRadius={0.05}
+      scrollEase={0.05}
+      itemAspect={1.5}
+      itemSize={0.85}
+      showTitles={false}
+      font="bold 30px Lato"
       dpr={1.5}
-      paused={paused}
-      ariaLabel={`Lab activities: ${items.length} photos. Drag or use arrow keys to browse. Enter enlarges a photo. Space pauses autoplay.`}
-      onSelect={(item) => onSelect(item.src)}
+      aria-label={`Lab activities: ${items.length} photos. Drag, scroll or use arrow keys to browse. Click or press Enter to enlarge. Escape closes the photo.`}
+      onUnavailable={() => queueMicrotask(onUnavailable)}
     />,
   );
-  render(false);
-  return { setPaused: render, unmount: () => root.unmount() };
+  return { unmount: () => root.unmount() };
 }

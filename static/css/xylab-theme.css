@@ -611,7 +611,9 @@ a:hover {
 /* Activities */
 .activities-carousel-host {
   width: 100%;
-  height: clamp(460px, 70vh, 680px);
+  height: 600px;
+  max-height: 75svh;
+  min-height: 360px;
   color: var(--xylab-blue-dark);
 }
 
