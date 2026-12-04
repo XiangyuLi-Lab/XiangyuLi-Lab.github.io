@@ -1,6 +1,6 @@
 # Activities 画廊
 
-使用用户提供的 React Bits CircularGallery（JavaScript + CSS）源码，保留弧形排布、拖动惯性、滚轮切换、键盘浏览、点击展开和资源清理。全部 16 张照片沿用原 Vue 页面，不引入示例图片。
+使用用户提供的 React Bits CircularGallery（JavaScript + CSS）源码，保留弧形排布、拖动惯性、滚轮切换、键盘浏览、点击展开和资源清理。照片列表由 Vue 的 Activities 页面提供。
 
 - `main.tsx`：独立 React 挂载入口，使用 bend=3、borderRadius=0.05、scrollEase=0.05。针对实验室合照设置横向卡片（itemAspect=1.5），字体颜色沿用网站主题。
 - `CircularGallery.jsx`、`CircularGallery.css`：用户提供的组件源码与样式。增加 onUnavailable 回调，在 WebGL 初始化失败时恢复原照片墙；补上鼠标操作时的焦点处理，使 Escape 和方向键能够响应。
